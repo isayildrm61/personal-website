@@ -23,7 +23,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 10000);
 
-// E-posta kopyalama (dil geçişini bozmadan)
+// E-posta kopyalama
 const copyBtn = document.getElementById('copy-btn');
 if (copyBtn) {
   copyBtn.addEventListener('click', () => {
@@ -42,8 +42,8 @@ if (copyBtn) {
 // Dil değiştirme
 function setLang(lang) {
   document.documentElement.lang = lang;
-  document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
-  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-tr')?.classList.toggle('active', lang === 'tr');
+  document.getElementById('btn-en')?.classList.toggle('active', lang === 'en');
 
   document.querySelectorAll(`[data-${lang}]`).forEach((el) => {
     el.innerHTML = el.getAttribute(`data-${lang}`);
@@ -52,6 +52,46 @@ function setLang(lang) {
 
 document.getElementById('btn-tr')?.addEventListener('click', () => setLang('tr'));
 document.getElementById('btn-en')?.addEventListener('click', () => setLang('en'));
+
+// Kategori filtreleme (Tümü / Hakkımda / Projeler / İletişim)
+const filterButtons = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.bento .card');
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const filter = btn.getAttribute('data-filter');
+
+    filterButtons.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    cards.forEach((card) => {
+      const cat = card.getAttribute('data-cat');
+      const show = filter === 'all' || cat === filter;
+      card.classList.toggle('hidden', !show);
+    });
+  });
+});
+
+// Açık / Koyu Tema geçişi (tercihi kaydeder)
+const themeBtn = document.getElementById('theme-toggle');
+const iconSun = document.getElementById('icon-sun');
+const iconMoon = document.getElementById('icon-moon');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  const isLight = theme === 'light';
+  iconSun?.classList.toggle('hidden', isLight);
+  iconMoon?.classList.toggle('hidden', !isLight);
+}
+
+const savedTheme = localStorage.getItem('theme') || 'dark';
+applyTheme(savedTheme);
+
+themeBtn?.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'light' ? 'dark' : 'light');
+});
 
 // Profil fotoğrafı yüklenemezse yedek metin
 const profileImg = document.getElementById('profile-img');
