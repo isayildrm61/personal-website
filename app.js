@@ -101,3 +101,35 @@ if (profileImg) {
     profileImg.parentElement.textContent = 'Fotoğraf yüklenemedi';
   });
 }
+// İletişim Formu Gönderimi (FormSubmit)
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+const submitBtn = document.getElementById('form-submit-btn');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const isEn = document.documentElement.lang === 'en';
+    submitBtn.disabled = true;
+    formStatus.textContent = isEn ? 'Sending...' : 'Gönderiliyor...';
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/iletisim@isayildirim.web.tr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+      });
+
+      if (res.ok) {
+        formStatus.textContent = isEn ? 'Message sent!' : 'Mesajınız iletildi!';
+        contactForm.reset();
+      } else {
+        formStatus.textContent = isEn ? 'Something went wrong.' : 'Bir hata oluştu.';
+      }
+    } catch {
+      formStatus.textContent = isEn ? 'Connection error.' : 'Bağlantı hatası.';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
