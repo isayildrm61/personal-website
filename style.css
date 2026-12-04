@@ -529,11 +529,21 @@ footer {
   .bento .card { animation: none; }
 }
 /* İletişim Formu */
+/* İletişim Formu */
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin-top: 16px;
+}
+
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
 }
 
 .form-row {
