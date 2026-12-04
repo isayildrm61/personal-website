@@ -10,8 +10,8 @@ document.querySelectorAll('.card').forEach((card) => {
     card.style.setProperty('--y', `${y}px`);
 
     if (isDesktopPointer) {
-      const rotateX = ((y / rect.height) - 0.5) * -5;
-      const rotateY = ((x / rect.width) - 0.5) * 5;
+      const rotateX = ((y / rect.height) - 0.5) * -6;
+      const rotateY = ((x / rect.width) - 0.5) * 6;
       card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
     }
   });
@@ -101,7 +101,7 @@ filterButtons.forEach((btn) => {
       if (show) {
         card.style.animation = 'none';
         card.offsetHeight;
-        card.style.animation = 'fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both';
+        card.style.animation = 'fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards';
       }
     });
   });
