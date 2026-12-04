@@ -41,6 +41,9 @@ if (copyBtn) {
 
 // Dil değiştirme
 function setLang(lang) {
+  document.querySelectorAll(`[data-placeholder-${lang}]`).forEach((el) => {
+    el.placeholder = el.getAttribute(`data-placeholder-${lang}`);
+  });
   document.documentElement.lang = lang;
   document.getElementById('btn-tr')?.classList.toggle('active', lang === 'tr');
   document.getElementById('btn-en')?.classList.toggle('active', lang === 'en');
