@@ -41,15 +41,16 @@ if (copyBtn) {
 
 // Dil değiştirme
 function setLang(lang) {
-  document.querySelectorAll(`[data-placeholder-${lang}]`).forEach((el) => {
-    el.placeholder = el.getAttribute(`data-placeholder-${lang}`);
-  });
   document.documentElement.lang = lang;
   document.getElementById('btn-tr')?.classList.toggle('active', lang === 'tr');
   document.getElementById('btn-en')?.classList.toggle('active', lang === 'en');
 
   document.querySelectorAll(`[data-${lang}]`).forEach((el) => {
     el.innerHTML = el.getAttribute(`data-${lang}`);
+  });
+
+  document.querySelectorAll(`[data-placeholder-${lang}]`).forEach((el) => {
+    el.placeholder = el.getAttribute(`data-placeholder-${lang}`);
   });
 }
 
@@ -75,7 +76,7 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Açık / Koyu Tema geçişi (tercihi kaydeder)
+// Açık / Koyu Tema geçişi
 const themeBtn = document.getElementById('theme-toggle');
 const iconSun = document.getElementById('icon-sun');
 const iconMoon = document.getElementById('icon-moon');
@@ -104,6 +105,7 @@ if (profileImg) {
     profileImg.parentElement.textContent = 'Fotoğraf yüklenemedi';
   });
 }
+
 // İletişim Formu Gönderimi (FormSubmit)
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
