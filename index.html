@@ -70,7 +70,7 @@
 
     <main class="bento">
       <!-- 1. Ana Tanıtım -->
-      <section class="card span-2 intro" data-cat="about">
+      <section class="card span-2 intro" data-cat="home">
         <div>
           <div class="status-pill">
             <span class="pulse"></span>
@@ -90,7 +90,7 @@
       </section>
 
       <!-- 2. Fotoğraf + Canlı Saat -->
-      <section class="card photo-card" data-cat="about">
+      <section class="card photo-card" data-cat="home">
         <div class="photo-box">
           <img src="IMG_2011.jpeg" alt="İsa Yıldırım" id="profile-img" />
         </div>
@@ -230,36 +230,9 @@
           </a>
         </div>
       </section>
-    </main>
-<!-- 9. İletişim Formu -->
+
+      <!-- 9. İletişim Formu -->
       <section class="card span-3" data-cat="contact">
         <div>
           <div class="label" data-tr="MESAJ GÖNDER" data-en="SEND A MESSAGE">MESAJ GÖNDER</div>
           <h2 data-tr="Hızlı İletişim Formu" data-en="Quick Contact Form">Hızlı İletişim Formu</h2>
-          <form id="contact-form" class="contact-form">
-            <div class="form-row">
-              <input type="text" name="name" required placeholder="Adınız" data-placeholder-tr="Adınız" data-placeholder-en="Your Name" />
-              <input type="email" name="email" required placeholder="E-posta Adresiniz" data-placeholder-tr="E-posta Adresiniz" data-placeholder-en="Your Email" />
-            </div>
-            <textarea name="message" rows="4" required placeholder="Mesajınız..." data-placeholder-tr="Mesajınız..." data-placeholder-en="Your Message..."></textarea>
-            <div class="form-footer">
-              <button type="submit" class="btn btn-primary" id="form-submit-btn">
-                <span data-tr="Gönder" data-en="Send">Gönder</span>
-              </button>
-              <span id="form-status" class="form-status"></span>
-            </div>
-          </form>
-        </div>
-      </section>
-    <footer>
-      © 2026 İsa Yıldırım
-    </footer>
-  </div>
-<button id="back-to-top" class="back-to-top" aria-label="Yukarı çık" title="Yukarı çık">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 15l-6-6-6 6"/>
-    </svg>
-  </button>
-  <script src="app.js?v=4" defer></script>
-</body>
-</html>
