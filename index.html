@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -236,3 +236,33 @@
         <div>
           <div class="label" data-tr="MESAJ GÖNDER" data-en="SEND A MESSAGE">MESAJ GÖNDER</div>
           <h2 data-tr="Hızlı İletişim Formu" data-en="Quick Contact Form">Hızlı İletişim Formu</h2>
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
+              <input type="text" name="name" required placeholder="Adınız" data-placeholder-tr="Adınız" data-placeholder-en="Your Name" />
+              <input type="email" name="email" required placeholder="E-posta Adresiniz" data-placeholder-tr="E-posta Adresiniz" data-placeholder-en="Your Email" />
+            </div>
+            <textarea name="message" rows="4" required placeholder="Mesajınız..." data-placeholder-tr="Mesajınız..." data-placeholder-en="Your Message..."></textarea>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" id="form-submit-btn">
+                <span data-tr="Gönder" data-en="Send">Gönder</span>
+              </button>
+              <span id="form-status" class="form-status"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 İsa Yıldırım
+    </footer>
+  </div>
+
+  <button id="back-to-top" class="back-to-top" aria-label="Yukarı çık" title="Yukarı çık">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+  <script src="app.js?v=6" defer></script>
+</body>
+</html>
