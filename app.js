@@ -1,11 +1,36 @@
-// Kartlarda fareyi takip eden hafif ışık efekti
+// Kartlarda fareyi takip eden ışık + hafif 3D eğilme (sadece PC)
+const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 document.querySelectorAll('.card').forEach((card) => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
-    card.style.setProperty('--x', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--x', `${x}px`);
+    card.style.setProperty('--y', `${y}px`);
+
+    if (isDesktopPointer) {
+      const rotateX = ((y / rect.height) - 0.5) * -5;
+      const rotateY = ((x / rect.width) - 0.5) * 5;
+      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+    }
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
   });
 });
+
+// Üst Kaydırma Çubuğu (Scroll Progress)
+const scrollProgress = document.getElementById('scroll-progress');
+if (scrollProgress) {
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    scrollProgress.style.width = `${percent}%`;
+  });
+}
 
 // Canlı İstanbul saati
 function updateClock() {
