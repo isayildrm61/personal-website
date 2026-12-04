@@ -213,7 +213,26 @@
         </div>
       </section>
     </main>
-
+<!-- 9. İletişim Formu -->
+      <section class="card span-3" data-cat="contact">
+        <div>
+          <div class="label" data-tr="MESAJ GÖNDER" data-en="SEND A MESSAGE">MESAJ GÖNDER</div>
+          <h2 data-tr="Hızlı İletişim Formu" data-en="Quick Contact Form">Hızlı İletişim Formu</h2>
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
+              <input type="text" name="name" required placeholder="Adınız" data-placeholder-tr="Adınız" data-placeholder-en="Your Name" />
+              <input type="email" name="email" required placeholder="E-posta Adresiniz" data-placeholder-tr="E-posta Adresiniz" data-placeholder-en="Your Email" />
+            </div>
+            <textarea name="message" rows="4" required placeholder="Mesajınız..." data-placeholder-tr="Mesajınız..." data-placeholder-en="Your Message..."></textarea>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" id="form-submit-btn">
+                <span data-tr="Gönder" data-en="Send">Gönder</span>
+              </button>
+              <span id="form-status" class="form-status"></span>
+            </div>
+          </form>
+        </div>
+      </section>
     <footer>
       © 2026 İsa Yıldırım
     </footer>
