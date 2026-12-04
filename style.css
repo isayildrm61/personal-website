@@ -583,7 +583,7 @@ footer {
     padding: 20px 14px 48px;
     overflow-x: hidden;
   }
-
+.form-row { grid-template-columns: 1fr; }
   .topbar {
     gap: 12px;
     margin-bottom: 18px;
