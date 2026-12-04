@@ -72,81 +72,14 @@ filterButtons.forEach((btn) => {
       const cat = card.getAttribute('data-cat');
       const show = filter === 'all' || cat === filter;
       card.classList.toggle('hidden', !show);
+
+      if (show) {
+        card.style.animation = 'none';
+        card.offsetHeight; // Animasyonu yeniden başlatmak için
+        card.style.animation = 'fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both';
+      }
     });
   });
 });
 
-// Açık / Koyu Tema geçişi
-const themeBtn = document.getElementById('theme-toggle');
-const iconSun = document.getElementById('icon-sun');
-const iconMoon = document.getElementById('icon-moon');
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  const isLight = theme === 'light';
-  iconSun?.classList.toggle('hidden', isLight);
-  iconMoon?.classList.toggle('hidden', !isLight);
-}
-
-const savedTheme = localStorage.getItem('theme') || 'dark';
-applyTheme(savedTheme);
-
-themeBtn?.addEventListener('click', () => {
-  const current = document.documentElement.getAttribute('data-theme');
-  applyTheme(current === 'light' ? 'dark' : 'light');
-});
-
-// Profil fotoğrafı yüklenemezse yedek metin
-const profileImg = document.getElementById('profile-img');
-if (profileImg) {
-  profileImg.addEventListener('error', () => {
-    profileImg.style.display = 'none';
-    profileImg.parentElement.textContent = 'Fotoğraf yüklenemedi';
-  });
-}
-
-// İletişim Formu Gönderimi (FormSubmit)
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-const submitBtn = document.getElementById('form-submit-btn');
-
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const isEn = document.documentElement.lang === 'en';
-    submitBtn.disabled = true;
-    formStatus.textContent = isEn ? 'Sending...' : 'Gönderiliyor...';
-
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/iletisim@isayildirim.web.tr', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(contactForm))),
-      });
-
-      if (res.ok) {
-        formStatus.textContent = isEn ? 'Message sent!' : 'Mesajınız iletildi!';
-        contactForm.reset();
-      } else {
-        formStatus.textContent = isEn ? 'Something went wrong.' : 'Bir hata oluştu.';
-      }
-    } catch {
-      formStatus.textContent = isEn ? 'Connection error.' : 'Bağlantı hatası.';
-    } finally {
-      submitBtn.disabled = false;
-    }
-  });
-}
-// Yukarı Çık Butonu
-const backToTopBtn = document.getElementById('back-to-top');
-
-if (backToTopBtn) {
-  window.addEventListener('scroll', () => {
-    backToTopBtn.classList.toggle('visible', window.scrollY > 300);
-  });
-
-  backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-}
+// Açık / Koyu Tema geçiş
