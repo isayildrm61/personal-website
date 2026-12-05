@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,6 +79,9 @@
             <span data-tr="Öğrenmeye & yeni deneyimlere açık" data-en="Open to learning & new experiences">Öğrenmeye &amp; yeni deneyimlere açık</span>
           </div>
           <h1 data-tr="Merhaba, ben İsa Yıldırım." data-en="Hi, I'm İsa Yıldırım.">Merhaba, ben İsa Yıldırım.</h1>
+          <div class="typing-line" aria-live="polite">
+            <span id="typing-text"></span><span class="typing-cursor" aria-hidden="true"></span>
+          </div>
           <p data-tr="İstanbul Medipol Üniversitesi Yönetim Bilişim Sistemleri öğrencisiyim. Yazılım, web geliştirme ve Unity/C# alanlarında kendimi geliştiriyor, öğrendiklerimi kişisel projelerle pratiğe döküyorum." data-en="Management Information Systems student at Istanbul Medipol University. Focusing on software, web development, and Unity/C#, turning what I learn into personal projects.">
             İstanbul Medipol Üniversitesi Yönetim Bilişim Sistemleri öğrencisiyim. Yazılım, web geliştirme ve Unity/C# alanlarında kendimi geliştiriyor, öğrendiklerimi kişisel projelerle pratiğe döküyorum.
           </p>
@@ -189,19 +192,42 @@
         </div>
       </section>
 
-      <!-- 7. Teknolojiler -->
-      <section class="card" data-cat="projects">
+      <!-- 7. Teknolojiler (Kayan Şerit) -->
+      <section class="card tech-card" data-cat="projects">
         <div>
           <div class="label" data-tr="ARAÇLAR & DİLLER" data-en="TECH STACK">ARAÇLAR &amp; DİLLER</div>
           <h2 data-tr="Kullandıklarım" data-en="What I Use">Kullandıklarım</h2>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">C#</span>
-            <span class="tag">Unity</span>
-            <span class="tag">HTML / CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Git &amp; GitHub</span>
-            <span class="tag">Excel</span>
+        </div>
+
+        <div class="marquee-wrap" aria-label="Kullanılan teknolojiler">
+          <div class="marquee-row">
+            <div class="marquee-track">
+              <span class="tag"><span class="tag-dot"></span>Python</span>
+              <span class="tag"><span class="tag-dot"></span>C#</span>
+              <span class="tag"><span class="tag-dot"></span>Unity</span>
+              <span class="tag"><span class="tag-dot"></span>HTML / CSS</span>
+              <span class="tag"><span class="tag-dot"></span>JavaScript</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>Python</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>C#</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>Unity</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>HTML / CSS</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>JavaScript</span>
+            </div>
+          </div>
+
+          <div class="marquee-row reverse">
+            <div class="marquee-track">
+              <span class="tag"><span class="tag-dot violet"></span>Git &amp; GitHub</span>
+              <span class="tag"><span class="tag-dot violet"></span>Excel</span>
+              <span class="tag"><span class="tag-dot violet"></span>Visual Studio</span>
+              <span class="tag"><span class="tag-dot violet"></span>Web Dev</span>
+              <span class="tag"><span class="tag-dot violet"></span>Game Dev</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Git &amp; GitHub</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Excel</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Visual Studio</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Web Dev</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Game Dev</span>
+            </div>
           </div>
         </div>
       </section>
@@ -260,11 +286,19 @@
     </footer>
   </div>
 
+  <!-- Cam Efektli Bildirim (Toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toast-text">E-posta kopyalandı</span>
+  </div>
+
   <button id="back-to-top" class="back-to-top" aria-label="Yukarı çık" title="Yukarı çık">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 15l-6-6-6 6"/>
     </svg>
   </button>
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>
