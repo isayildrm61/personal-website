@@ -32,6 +32,72 @@ if (scrollProgress) {
   });
 }
 
+// Cam Efektli Bildirim (Toast)
+const toastEl = document.getElementById('toast');
+const toastText = document.getElementById('toast-text');
+let toastTimer;
+
+function showToast(message) {
+  if (!toastEl || !toastText) return;
+  toastText.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove('show');
+  }, 2400);
+}
+
+// Daktilo (Typing) Efekti
+const typingEl = document.getElementById('typing-text');
+const typingWords = {
+  tr: ['YBS Öğrencisi', 'Web Geliştirici', 'Unity & C# Meraklısı', 'TFF Futbol Hakemi'],
+  en: ['MIS Student', 'Web Developer', 'Unity & C# Enthusiast', 'TFF Football Referee'],
+};
+
+let wordIdx = 0;
+let charIdx = 0;
+let isDeleting = false;
+let typingTimer;
+
+function runTyping() {
+  if (!typingEl) return;
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'tr';
+  const list = typingWords[lang];
+  const currentWord = list[wordIdx % list.length];
+
+  if (isDeleting) {
+    charIdx--;
+  } else {
+    charIdx++;
+  }
+
+  typingEl.textContent = currentWord.slice(0, charIdx);
+
+  let delay = isDeleting ? 42 : 78;
+
+  if (!isDeleting && charIdx === currentWord.length) {
+    delay = 1600;
+    isDeleting = true;
+  } else if (isDeleting && charIdx === 0) {
+    isDeleting = false;
+    wordIdx = (wordIdx + 1) % list.length;
+    delay = 350;
+  }
+
+  typingTimer = setTimeout(runTyping, delay);
+}
+
+function resetTyping() {
+  clearTimeout(typingTimer);
+  wordIdx = 0;
+  charIdx = 0;
+  isDeleting = false;
+  if (typingEl) typingEl.textContent = '';
+  runTyping();
+}
+
+runTyping();
+
 // Canlı İstanbul saati
 function updateClock() {
   const clockEl = document.getElementById('ist-clock');
@@ -57,6 +123,8 @@ if (copyBtn) {
     const isEn = document.documentElement.lang === 'en';
 
     span.textContent = isEn ? 'Copied!' : 'Kopyalandı!';
+    showToast(isEn ? 'Email copied to clipboard' : 'E-posta kopyalandı');
+
     setTimeout(() => {
       const currentLang = document.documentElement.lang;
       span.textContent = span.getAttribute(`data-${currentLang}`);
@@ -77,6 +145,8 @@ function setLang(lang) {
   document.querySelectorAll(`[data-placeholder-${lang}]`).forEach((el) => {
     el.placeholder = el.getAttribute(`data-placeholder-${lang}`);
   });
+
+  resetTyping();
 }
 
 document.getElementById('btn-tr')?.addEventListener('click', () => setLang('tr'));
@@ -157,7 +227,9 @@ if (contactForm) {
       });
 
       if (res.ok) {
-        formStatus.textContent = isEn ? 'Message sent!' : 'Mesajınız iletildi!';
+        const msg = isEn ? 'Message sent!' : 'Mesajınız iletildi!';
+        formStatus.textContent = msg;
+        showToast(msg);
         contactForm.reset();
       } else {
         formStatus.textContent = isEn ? 'Something went wrong.' : 'Bir hata oluştu.';
