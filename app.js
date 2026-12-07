@@ -174,6 +174,19 @@ document.getElementById('brand-home')?.addEventListener('click', (e) => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+// Mail Gönder butonu -> İletişim formunu açıp odakla
+document.getElementById('send-mail-btn')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  applyFilter('contact');
+  const form = document.getElementById('contact-form');
+  if (form) {
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+      form.querySelector('input[name="name"]')?.focus();
+    }, 350);
+  }
+});
+
 applyFilter('home');
 
 // Hakem Refleks Testi Mini Oyunu
