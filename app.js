@@ -50,8 +50,8 @@ function showToast(message) {
 // Daktilo (Typing) Efekti
 const typingEl = document.getElementById('typing-text');
 const typingWords = {
-  tr: ['YBS Öğrencisi', 'Web Geliştirici', 'Unity & C# Meraklısı', 'TFF Futbol Hakemi'],
-  en: ['MIS Student', 'Web Developer', 'Unity & C# Enthusiast', 'TFF Football Referee'],
+  tr: ['YBS Öğrencisi', 'Web Geliştirici', 'Unity & C# ile Oyun Geliştirme', 'TFF Futbol Hakemi'],
+  en: ['MIS Student', 'Web Developer', 'Unity & C# Game Development', 'TFF Football Referee'],
 };
 
 let wordIdx = 0;
