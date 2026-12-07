@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,13 +45,13 @@
 
   <div class="wrapper">
     <header class="topbar">
-      <div class="brand">
+      <a href="#top" class="brand" id="brand-home">
         <span class="brand-dot"></span>
         <span>isayildirim.web.tr</span>
-      </div>
+      </a>
 
-      <nav class="filter-nav" aria-label="Kategori filtresi">
-        <button class="filter-btn active" data-filter="all" data-tr="Tümü" data-en="All" type="button">Tümü</button>
+      <nav class="filter-nav" aria-label="Sayfa kategorileri">
+        <button class="filter-btn active" data-filter="home" data-tr="Ana Sayfa" data-en="Home" type="button">Ana Sayfa</button>
         <button class="filter-btn" data-filter="about" data-tr="Hakkımda" data-en="About" type="button">Hakkımda</button>
         <button class="filter-btn" data-filter="projects" data-tr="Projeler" data-en="Projects" type="button">Projeler</button>
         <button class="filter-btn" data-filter="contact" data-tr="İletişim" data-en="Contact" type="button">İletişim</button>
@@ -75,9 +75,9 @@
       </div>
     </header>
 
-    <main class="bento">
-      <!-- 1. Ana Tanıtım -->
-      <section class="card span-2 intro" data-cat="home">
+    <main class="bento" id="bento-grid" data-view="home">
+      <!-- 1. Ana Tanıtım (Sadece Ana Sayfa) -->
+      <section class="card span-2 intro" data-tabs="home">
         <div>
           <div class="status-pill">
             <span class="pulse"></span>
@@ -103,8 +103,8 @@
         </div>
       </section>
 
-      <!-- 2. Fotoğraf + Canlı Saat -->
-      <section class="card photo-card" data-cat="home">
+      <!-- 2. Fotoğraf + Canlı Saat (Sadece Ana Sayfa) -->
+      <section class="card photo-card" data-tabs="home">
         <div class="photo-box">
           <img src="IMG_2011.jpeg" alt="İsa Yıldırım" id="profile-img" />
         </div>
@@ -114,8 +114,99 @@
         </div>
       </section>
 
-      <!-- 3. Hakkımda -->
-      <section class="card span-2" data-cat="about">
+      <!-- 3. Projeler & Çalışmalar (Ana Sayfa + Projeler) -->
+      <section class="card span-2" id="projeler" data-tabs="home projects">
+        <div>
+          <div class="label" data-tr="PROJELER & ÇALIŞMALAR" data-en="PROJECTS & WORK">PROJELER &amp; ÇALIŞMALAR</div>
+          <h2 data-tr="Üzerinde Çalıştıklarım" data-en="What I'm Building">Üzerinde Çalıştıklarım</h2>
+
+          <div class="project-list">
+            <div class="project-item">
+              <div class="project-top">
+                <h3>isayildirim.web.tr</h3>
+                <span class="badge-live" data-tr="Yayında" data-en="Live">Yayında</span>
+              </div>
+              <p class="desc" data-tr="Bento Grid yerleşim, çoklu dil (TR/EN), koyu/açık tema ve özel animasyonlarla sıfırdan geliştirdiğim kişisel portföy sitesi." data-en="Personal portfolio built from scratch featuring a Bento Grid layout, TR/EN language toggle, dark/light theme, and custom animations.">
+                Bento Grid yerleşim, çoklu dil (TR/EN), koyu/açık tema ve özel animasyonlarla sıfırdan geliştirdiğim kişisel portföy sitesi.
+              </p>
+              <a href="https://github.com/isayildrm61/personal-website" target="_blank" rel="noopener noreferrer" class="project-link" data-tr="GitHub'da İncele →" data-en="View on GitHub →">GitHub'da İncele →</a>
+            </div>
+
+            <div class="project-item">
+              <div class="project-top">
+                <h3 data-tr="Unity & C# Oyun Prototipleri" data-en="Unity & C# Game Prototypes">Unity &amp; C# Oyun Prototipleri</h3>
+                <span class="badge-wip" data-tr="Devam Ediyor" data-en="In Progress">Devam Ediyor</span>
+              </div>
+              <p class="desc" data-tr="Unity ve C# kullanarak oyun mekanikleri, fizik sistemleri ve temel mimari üzerine geliştirdiğim bireysel çalışmalar." data-en="Individual prototypes exploring game mechanics, physics systems, and core architecture with Unity and C#.">
+                Unity ve C# kullanarak oyun mekanikleri, fizik sistemleri ve temel mimari üzerine geliştirdiğim bireysel çalışmalar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Teknolojiler (Ana Sayfa + Projeler) -->
+      <section class="card tech-card" data-tabs="home projects">
+        <div>
+          <div class="label" data-tr="ARAÇLAR & DİLLER" data-en="TECH STACK">ARAÇLAR &amp; DİLLER</div>
+          <h2 data-tr="Kullandıklarım" data-en="What I Use">Kullandıklarım</h2>
+        </div>
+
+        <div class="marquee-wrap" aria-label="Kullanılan teknolojiler">
+          <div class="marquee-row">
+            <div class="marquee-track">
+              <span class="tag"><span class="tag-dot"></span>Python</span>
+              <span class="tag"><span class="tag-dot"></span>C#</span>
+              <span class="tag"><span class="tag-dot"></span>Unity</span>
+              <span class="tag"><span class="tag-dot"></span>HTML / CSS</span>
+              <span class="tag"><span class="tag-dot"></span>JavaScript</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>Python</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>C#</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>Unity</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>HTML / CSS</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>JavaScript</span>
+            </div>
+          </div>
+
+          <div class="marquee-row reverse">
+            <div class="marquee-track">
+              <span class="tag"><span class="tag-dot violet"></span>Git &amp; GitHub</span>
+              <span class="tag"><span class="tag-dot violet"></span>Excel</span>
+              <span class="tag"><span class="tag-dot violet"></span>Visual Studio</span>
+              <span class="tag"><span class="tag-dot violet"></span>Web Dev</span>
+              <span class="tag"><span class="tag-dot violet"></span>Game Dev</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Git &amp; GitHub</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Excel</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Visual Studio</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Web Dev</span>
+              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Game Dev</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Hakem Refleks Testi Mini Oyunu (Sadece Projeler) -->
+      <section class="card span-3 reflex-card hidden" id="reflex-card" data-tabs="projects">
+        <div class="reflex-top">
+          <div>
+            <div class="label" data-tr="İNTERAKTİF MİNİ OYUN" data-en="INTERACTIVE MINI-GAME">İNTERAKTİF MİNİ OYUN</div>
+            <h2 data-tr="Hakem Refleks Testi" data-en="Referee Reflex Test">Hakem Refleks Testi</h2>
+          </div>
+          <div class="reflex-best-pill" id="reflex-best">En İyi: -- ms</div>
+        </div>
+        <p class="desc" data-tr="Sahada ofsayt bayrağı veya düdük kararı milisaniyeler sürer. Kırmızı ışık yeşile döndüğü an tıkla!" data-en="On the pitch, an offside flag or whistle call takes milliseconds. Click the instant red turns green!">
+          Sahada ofsayt bayrağı veya düdük kararı milisaniyeler sürer. Kırmızı ışık yeşile döndüğü an tıkla!
+        </p>
+
+        <div id="reflex-arena" class="reflex-arena" role="button" tabindex="0" aria-label="Refleks testi alanı">
+          <div class="reflex-signal" id="reflex-signal"></div>
+          <div class="reflex-main" id="reflex-main">Testi Başlat</div>
+          <div class="reflex-sub" id="reflex-sub">Başlamak için dokun veya tıkla</div>
+        </div>
+      </section>
+
+      <!-- 6. Hakkımda (Ana Sayfa + Hakkımda) -->
+      <section class="card span-2" data-tabs="home about">
         <div>
           <div class="label" data-tr="HAKKIMDA" data-en="ABOUT ME">HAKKIMDA</div>
           <h2 data-tr="Ben Kimim?" data-en="Who Am I?">Ben Kimim?</h2>
@@ -125,8 +216,8 @@
         </div>
       </section>
 
-      <!-- 4. İlgi Alanları -->
-      <section class="card" data-cat="about">
+      <!-- 7. İlgi Alanları (Sadece Hakkımda) -->
+      <section class="card hidden" data-tabs="about">
         <div>
           <div class="label" data-tr="İLGİ ALANLARI" data-en="INTERESTS">İLGİ ALANLARI</div>
           <h2 data-tr="Nelerle İlgileniyorum?" data-en="What I'm Into">Nelerle İlgileniyorum?</h2>
@@ -139,8 +230,8 @@
         </div>
       </section>
 
-      <!-- 5. Eğitim & Deneyim -->
-      <section class="card span-3" data-cat="about">
+      <!-- 8. Eğitim & Deneyim + CV İndirme (Sadece Hakkımda) -->
+      <section class="card span-3 hidden" data-tabs="about">
         <div>
           <div class="label" data-tr="EĞİTİM & DENEYİM" data-en="EDUCATION & EXPERIENCE">EĞİTİM &amp; DENEYİM</div>
           <h2 data-tr="Zaman Çizelgesi" data-en="Timeline">Zaman Çizelgesi</h2>
@@ -181,79 +272,8 @@
         </div>
       </section>
 
-      <!-- 6. Projeler & Çalışmalar -->
-      <section class="card span-2" id="projeler" data-cat="projects">
-        <div>
-          <div class="label" data-tr="PROJELER & ÇALIŞMALAR" data-en="PROJECTS & WORK">PROJELER &amp; ÇALIŞMALAR</div>
-          <h2 data-tr="Üzerinde Çalıştıklarım" data-en="What I'm Building">Üzerinde Çalıştıklarım</h2>
-
-          <div class="project-list">
-            <div class="project-item">
-              <div class="project-top">
-                <h3>isayildirim.web.tr</h3>
-                <span class="badge-live" data-tr="Yayında" data-en="Live">Yayında</span>
-              </div>
-              <p class="desc" data-tr="Bento Grid yerleşim, çoklu dil (TR/EN), koyu/açık tema ve özel animasyonlarla sıfırdan geliştirdiğim kişisel portföy sitesi." data-en="Personal portfolio built from scratch featuring a Bento Grid layout, TR/EN language toggle, dark/light theme, and custom animations.">
-                Bento Grid yerleşim, çoklu dil (TR/EN), koyu/açık tema ve özel animasyonlarla sıfırdan geliştirdiğim kişisel portföy sitesi.
-              </p>
-              <a href="https://github.com/isayildrm61/personal-website" target="_blank" rel="noopener noreferrer" class="project-link" data-tr="GitHub'da İncele →" data-en="View on GitHub →">GitHub'da İncele →</a>
-            </div>
-
-            <div class="project-item">
-              <div class="project-top">
-                <h3 data-tr="Unity & C# Oyun Prototipleri" data-en="Unity & C# Game Prototypes">Unity &amp; C# Oyun Prototipleri</h3>
-                <span class="badge-wip" data-tr="Devam Ediyor" data-en="In Progress">Devam Ediyor</span>
-              </div>
-              <p class="desc" data-tr="Unity ve C# kullanarak oyun mekanikleri, fizik sistemleri ve temel mimari üzerine geliştirdiğim bireysel çalışmalar." data-en="Individual prototypes exploring game mechanics, physics systems, and core architecture with Unity and C#.">
-                Unity ve C# kullanarak oyun mekanikleri, fizik sistemleri ve temel mimari üzerine geliştirdiğim bireysel çalışmalar.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. Teknolojiler (Kayan Şerit) -->
-      <section class="card tech-card" data-cat="projects">
-        <div>
-          <div class="label" data-tr="ARAÇLAR & DİLLER" data-en="TECH STACK">ARAÇLAR &amp; DİLLER</div>
-          <h2 data-tr="Kullandıklarım" data-en="What I Use">Kullandıklarım</h2>
-        </div>
-
-        <div class="marquee-wrap" aria-label="Kullanılan teknolojiler">
-          <div class="marquee-row">
-            <div class="marquee-track">
-              <span class="tag"><span class="tag-dot"></span>Python</span>
-              <span class="tag"><span class="tag-dot"></span>C#</span>
-              <span class="tag"><span class="tag-dot"></span>Unity</span>
-              <span class="tag"><span class="tag-dot"></span>HTML / CSS</span>
-              <span class="tag"><span class="tag-dot"></span>JavaScript</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>Python</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>C#</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>Unity</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>HTML / CSS</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot"></span>JavaScript</span>
-            </div>
-          </div>
-
-          <div class="marquee-row reverse">
-            <div class="marquee-track">
-              <span class="tag"><span class="tag-dot violet"></span>Git &amp; GitHub</span>
-              <span class="tag"><span class="tag-dot violet"></span>Excel</span>
-              <span class="tag"><span class="tag-dot violet"></span>Visual Studio</span>
-              <span class="tag"><span class="tag-dot violet"></span>Web Dev</span>
-              <span class="tag"><span class="tag-dot violet"></span>Game Dev</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Git &amp; GitHub</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Excel</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Visual Studio</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Web Dev</span>
-              <span class="tag" aria-hidden="true"><span class="tag-dot violet"></span>Game Dev</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. Şu An Odaklandıklarım (/now) -->
-      <section class="card now-card" data-cat="about">
+      <!-- 9. Şu An Odaklandıklarım (Ana Sayfa + Hakkımda) -->
+      <section class="card now-card" data-tabs="home about">
         <div>
           <div class="label" data-tr="ŞU AN / NOW" data-en="CURRENTLY / NOW">ŞU AN / NOW</div>
           <h2 data-tr="Odak Noktam" data-en="Current Focus">Odak Noktam</h2>
@@ -275,28 +295,8 @@
         <div class="now-footer" data-tr="Aralık 2026 itibarıyla güncel" data-en="Updated Dec 2026">Aralık 2026 itibarıyla güncel</div>
       </section>
 
-      <!-- 9. Hakem Refleks Testi Mini Oyunu -->
-      <section class="card span-2 reflex-card" id="reflex-card" data-cat="projects">
-        <div class="reflex-top">
-          <div>
-            <div class="label" data-tr="İNTERAKTİF MİNİ OYUN" data-en="INTERACTIVE MINI-GAME">İNTERAKTİF MİNİ OYUN</div>
-            <h2 data-tr="Hakem Refleks Testi" data-en="Referee Reflex Test">Hakem Refleks Testi</h2>
-          </div>
-          <div class="reflex-best-pill" id="reflex-best">En İyi: -- ms</div>
-        </div>
-        <p class="desc" data-tr="Sahada ofsayt bayrağı veya düdük kararı milisaniyeler sürer. Kırmızı ışık yeşile döndüğü an tıkla!" data-en="On the pitch, an offside flag or whistle call takes milliseconds. Click the instant red turns green!">
-          Sahada ofsayt bayrağı veya düdük kararı milisaniyeler sürer. Kırmızı ışık yeşile döndüğü an tıkla!
-        </p>
-
-        <div id="reflex-arena" class="reflex-arena" role="button" tabindex="0" aria-label="Refleks testi alanı">
-          <div class="reflex-signal" id="reflex-signal"></div>
-          <div class="reflex-main" id="reflex-main">Testi Başlat</div>
-          <div class="reflex-sub" id="reflex-sub">Başlamak için dokun veya tıkla</div>
-        </div>
-      </section>
-
-      <!-- 10. İletişim & Sosyal Medya -->
-      <section class="card span-3 contact-card" data-cat="contact">
+      <!-- 10. İletişim & Sosyal Medya (Ana Sayfa + İletişim) -->
+      <section class="card span-3 contact-card" data-tabs="home contact">
         <div>
           <div class="label" data-tr="İLETİŞİM" data-en="CONNECT">İLETİŞİM</div>
           <h2 data-tr="Benimle iletişime geç." data-en="Get in touch with me.">Benimle iletişime geç.</h2>
@@ -322,8 +322,8 @@
         </div>
       </section>
 
-      <!-- 11. İletişim Formu -->
-      <section class="card span-3" data-cat="contact">
+      <!-- 11. İletişim Formu (Sadece İletişim) -->
+      <section class="card span-3 hidden" data-tabs="contact">
         <div>
           <div class="label" data-tr="MESAJ GÖNDER" data-en="SEND A MESSAGE">MESAJ GÖNDER</div>
           <h2 data-tr="Hızlı İletişim Formu" data-en="Quick Contact Form">Hızlı İletişim Formu</h2>
@@ -377,6 +377,6 @@
       <path d="M18 15l-6-6-6 6"/>
     </svg>
   </button>
-  <script src="app.js?v=11" defer></script>
+  <script src="app.js?v=12" defer></script>
 </body>
 </html>
