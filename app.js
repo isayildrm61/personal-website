@@ -9,7 +9,7 @@ document.querySelectorAll('.card').forEach((card) => {
     card.style.setProperty('--x', `${x}px`);
     card.style.setProperty('--y', `${y}px`);
 
-    if (isDesktopPointer) {
+    if (isDesktopPointer && !card.classList.contains('reflex-card')) {
       const rotateX = ((y / rect.height) - 0.5) * -6;
       const rotateY = ((x / rect.width) - 0.5) * 6;
       card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
@@ -115,22 +115,185 @@ updateClock();
 setInterval(updateClock, 10000);
 
 // E-posta kopyalama
-const copyBtn = document.getElementById('copy-btn');
-if (copyBtn) {
-  copyBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText('iletisim@isayildirim.web.tr');
+function copyEmailAddress() {
+  navigator.clipboard.writeText('iletisim@isayildirim.web.tr');
+  const isEn = document.documentElement.lang === 'en';
+  showToast(isEn ? 'Email copied to clipboard' : 'E-posta kopyalandı');
+
+  const copyBtn = document.getElementById('copy-btn');
+  if (copyBtn) {
     const span = copyBtn.querySelector('span');
-    const isEn = document.documentElement.lang === 'en';
-
     span.textContent = isEn ? 'Copied!' : 'Kopyalandı!';
-    showToast(isEn ? 'Email copied to clipboard' : 'E-posta kopyalandı');
-
     setTimeout(() => {
       const currentLang = document.documentElement.lang;
       span.textContent = span.getAttribute(`data-${currentLang}`);
     }, 2000);
+  }
+}
+
+document.getElementById('copy-btn')?.addEventListener('click', copyEmailAddress);
+
+// Kategori filtreleme yardımcı fonksiyonu
+const filterButtons = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.bento .card');
+
+function applyFilter(filter) {
+  filterButtons.forEach((b) => {
+    b.classList.toggle('active', b.getAttribute('data-filter') === filter);
+  });
+
+  cards.forEach((card) => {
+    const cat = card.getAttribute('data-cat');
+    const show = filter === 'all' || cat === filter;
+    card.classList.toggle('hidden', !show);
+
+    if (show) {
+      card.style.animation = 'none';
+      card.offsetHeight;
+      card.style.animation = 'fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards';
+    }
   });
 }
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    applyFilter(btn.getAttribute('data-filter'));
+  });
+});
+
+// Hakem Refleks Testi Mini Oyunu
+const reflexArena = document.getElementById('reflex-arena');
+const reflexMain = document.getElementById('reflex-main');
+const reflexSub = document.getElementById('reflex-sub');
+const reflexBestEl = document.getElementById('reflex-best');
+
+let reflexState = 'idle'; // idle | waiting | ready | early | result
+let reflexTimer = null;
+let reflexStartTime = 0;
+let lastReactionMs = null;
+let bestReactionMs = Number(localStorage.getItem('reflexBest')) || null;
+
+function getReflexRating(ms, isEn) {
+  if (ms < 210) return isEn ? 'FIFA Badge Level! ⚡' : 'FIFA Kokartı Seviyesi! ⚡';
+  if (ms <= 265) return isEn ? 'Top-Flight Referee Reflex 🎯' : 'Süper Lig Hakemi Refleksi 🎯';
+  if (ms <= 340) return isEn ? 'Might Need a VAR Check 👀' : 'VAR Kontrolü Gerekebilir 👀';
+  return isEn ? 'Needs a Warm-Up Lap 🏃' : 'Isınma Turu Gerekli 🏃';
+}
+
+function updateReflexBestUI() {
+  if (!reflexBestEl) return;
+  const isEn = document.documentElement.lang === 'en';
+  const label = isEn ? 'Best' : 'En İyi';
+  reflexBestEl.textContent = bestReactionMs ? `${label}: ${bestReactionMs} ms` : `${label}: -- ms`;
+}
+
+function renderReflexUI() {
+  if (!reflexArena || !reflexMain || !reflexSub) return;
+  const isEn = document.documentElement.lang === 'en';
+  reflexArena.className = 'reflex-arena';
+
+  if (reflexState === 'idle') {
+    reflexMain.textContent = isEn ? 'Start Test' : 'Testi Başlat';
+    reflexSub.textContent = isEn ? 'Tap or click to begin' : 'Başlamak için dokun veya tıkla';
+  } else if (reflexState === 'waiting') {
+    reflexArena.classList.add('waiting');
+    reflexMain.textContent = isEn ? 'Wait for green...' : 'Kırmızıyı takip et...';
+    reflexSub.textContent = isEn ? 'Do not blow the whistle early!' : 'Erken düdük çalma!';
+  } else if (reflexState === 'ready') {
+    reflexArena.classList.add('ready');
+    reflexMain.textContent = isEn ? 'CLICK NOW!' : 'ŞİMDİ TIKLA!';
+    reflexSub.textContent = isEn ? 'Go! Go! Go!' : 'Hemen bas!';
+  } else if (reflexState === 'early') {
+    reflexArena.classList.add('early');
+    reflexMain.textContent = isEn ? 'Early Whistle! ⚠️' : 'Erken Düdük! ⚠️';
+    reflexSub.textContent = isEn ? 'Tap to try again' : 'Tekrar denemek için tıkla';
+  } else if (reflexState === 'result' && lastReactionMs !== null) {
+    reflexArena.classList.add('result');
+    reflexMain.textContent = `${lastReactionMs} ms`;
+    const rating = getReflexRating(lastReactionMs, isEn);
+    const retry = isEn ? 'Tap to play again' : 'Tekrar için tıkla';
+    reflexSub.textContent = `${rating} • ${retry}`;
+  }
+
+  updateReflexBestUI();
+}
+
+function startReflexRound() {
+  clearTimeout(reflexTimer);
+  reflexState = 'waiting';
+  renderReflexUI();
+
+  const waitDelay = Math.floor(Math.random() * 2600) + 1500;
+  reflexTimer = setTimeout(() => {
+    reflexState = 'ready';
+    reflexStartTime = performance.now();
+    renderReflexUI();
+  }, waitDelay);
+}
+
+function handleReflexInteraction(e) {
+  if (e) e.preventDefault();
+
+  if (reflexState === 'idle' || reflexState === 'early' || reflexState === 'result') {
+    startReflexRound();
+  } else if (reflexState === 'waiting') {
+    clearTimeout(reflexTimer);
+    reflexState = 'early';
+    renderReflexUI();
+  } else if (reflexState === 'ready') {
+    const elapsed = Math.max(1, Math.round(performance.now() - reflexStartTime));
+    lastReactionMs = elapsed;
+    reflexState = 'result';
+
+    if (!bestReactionMs || elapsed < bestReactionMs) {
+      bestReactionMs = elapsed;
+      localStorage.setItem('reflexBest', String(elapsed));
+      const isEn = document.documentElement.lang === 'en';
+      showToast(isEn ? `New Personal Best: ${elapsed} ms!` : `Yeni Rekor: ${elapsed} ms!`);
+    }
+    renderReflexUI();
+  }
+}
+
+if (reflexArena) {
+  reflexArena.addEventListener('pointerdown', handleReflexInteraction);
+  reflexArena.addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      handleReflexInteraction(e);
+    }
+  });
+  renderReflexUI();
+}
+
+// Açık / Koyu Tema geçişi
+const themeBtn = document.getElementById('theme-toggle');
+const iconSun = document.getElementById('icon-sun');
+const iconMoon = document.getElementById('icon-moon');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  const isLight = theme === 'light';
+  iconSun?.classList.toggle('hidden', isLight);
+  iconMoon?.classList.toggle('hidden', !isLight);
+}
+
+const savedTheme = localStorage.getItem('theme') || 'dark';
+applyTheme(savedTheme);
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  const isEn = document.documentElement.lang === 'en';
+  showToast(
+    isEn
+      ? `Switched to ${next === 'light' ? 'Light' : 'Dark'} mode`
+      : `${next === 'light' ? 'Açık' : 'Koyu'} temaya geçildi`
+  );
+}
+
+themeBtn?.addEventListener('click', toggleTheme);
 
 // Dil değiştirme
 function setLang(lang) {
@@ -152,55 +315,217 @@ function setLang(lang) {
   }
 
   resetTyping();
+  renderReflexUI();
+  renderCommands();
 }
 
 document.getElementById('btn-tr')?.addEventListener('click', () => setLang('tr'));
 document.getElementById('btn-en')?.addEventListener('click', () => setLang('en'));
 
-// Kategori filtreleme (Tümü / Hakkımda / Projeler / İletişim)
-const filterButtons = document.querySelectorAll('.filter-btn');
-const cards = document.querySelectorAll('.bento .card');
+// Ctrl + K Komut Paleti
+const cmdOverlay = document.getElementById('cmd-overlay');
+const cmdInput = document.getElementById('cmd-input');
+const cmdList = document.getElementById('cmd-list');
+const cmdTrigger = document.getElementById('cmd-trigger');
+const cmdClose = document.getElementById('cmd-close');
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const filter = btn.getAttribute('data-filter');
+let cmdSelectedIndex = 0;
+let filteredCommands = [];
 
-    filterButtons.forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    cards.forEach((card) => {
-      const cat = card.getAttribute('data-cat');
-      const show = filter === 'all' || cat === filter;
-      card.classList.toggle('hidden', !show);
-
-      if (show) {
-        card.style.animation = 'none';
-        card.offsetHeight;
-        card.style.animation = 'fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards';
-      }
-    });
-  });
-});
-
-// Açık / Koyu Tema geçişi
-const themeBtn = document.getElementById('theme-toggle');
-const iconSun = document.getElementById('icon-sun');
-const iconMoon = document.getElementById('icon-moon');
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  const isLight = theme === 'light';
-  iconSun?.classList.toggle('hidden', isLight);
-  iconMoon?.classList.toggle('hidden', !isLight);
+function getCommands() {
+  const isEn = document.documentElement.lang === 'en';
+  return [
+    {
+      label: isEn ? 'Download Turkish CV (PDF)' : 'Türkçe CV İndir (PDF)',
+      hint: 'PDF',
+      keywords: 'cv ozgecmis resume turkce pdf indir',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+      action: () => window.open('isa_yildirim_cv_tr.pdf', '_blank', 'noopener'),
+    },
+    {
+      label: isEn ? 'Download English CV (PDF)' : 'İngilizce CV İndir (PDF)',
+      hint: 'PDF',
+      keywords: 'cv ozgecmis resume english ingilizce pdf download',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
+      action: () => window.open('isa_yildirim_cv_en.pdf', '_blank', 'noopener'),
+    },
+    {
+      label: isEn ? 'Copy Email Address' : 'E-posta Adresini Kopyala',
+      hint: 'iletisim@isayildirim.web.tr',
+      keywords: 'mail email eposta kopyala copy iletisim',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+      action: () => copyEmailAddress(),
+    },
+    {
+      label: isEn ? 'Toggle Dark / Light Theme' : 'Temayı Değiştir (Açık / Koyu)',
+      hint: isEn ? 'Theme' : 'Tema',
+      keywords: 'tema theme dark light koyu acik mod',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>',
+      action: () => toggleTheme(),
+    },
+    {
+      label: isEn ? 'Switch Language (TR / EN)' : 'Dili Değiştir (TR / EN)',
+      hint: isEn ? 'Türkçe' : 'English',
+      keywords: 'dil language tr en turkce ingilizce',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+      action: () => {
+        const nextLang = document.documentElement.lang === 'en' ? 'tr' : 'en';
+        setLang(nextLang);
+        showToast(nextLang === 'en' ? 'Language: English' : 'Dil: Türkçe');
+      },
+    },
+    {
+      label: isEn ? 'Play Referee Reflex Test' : 'Hakem Refleks Testini Oyna',
+      hint: isEn ? 'Mini-Game' : 'Mini Oyun',
+      keywords: 'oyun game refleks reflex hakem referee test',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      action: () => {
+        applyFilter('all');
+        document.getElementById('reflex-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      },
+    },
+    {
+      label: isEn ? 'Jump to Projects' : 'Projelere Git',
+      hint: '#projeler',
+      keywords: 'proje projects calismalar unity web',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      action: () => {
+        applyFilter('all');
+        document.getElementById('projeler')?.scrollIntoView({ behavior: 'smooth' });
+      },
+    },
+    {
+      label: isEn ? 'Jump to Contact Form' : 'İletişim Formuna Git',
+      hint: '#contact-form',
+      keywords: 'iletisim mesaj form contact send',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      action: () => {
+        applyFilter('all');
+        document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      },
+    },
+    {
+      label: isEn ? 'Open GitHub Profile' : 'GitHub Profilini Aç',
+      hint: '@isayildrm61',
+      keywords: 'github kod repo profil',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/></svg>',
+      action: () => window.open('https://github.com/isayildrm61', '_blank', 'noopener'),
+    },
+    {
+      label: isEn ? 'Open LinkedIn Profile' : 'LinkedIn Profilini Aç',
+      hint: 'LinkedIn',
+      keywords: 'linkedin kariyer profil network',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>',
+      action: () => window.open('https://www.linkedin.com/in/isa-y%C4%B1ld%C4%B1r%C4%B1m-266800265/', '_blank', 'noopener'),
+    },
+  ];
 }
 
-const savedTheme = localStorage.getItem('theme') || 'dark';
-applyTheme(savedTheme);
+function renderCommands() {
+  if (!cmdList || !cmdInput) return;
+  const query = cmdInput.value.trim().toLowerCase();
+  const all = getCommands();
 
-themeBtn?.addEventListener('click', () => {
-  const current = document.documentElement.getAttribute('data-theme');
-  applyTheme(current === 'light' ? 'dark' : 'light');
+  filteredCommands = query
+    ? all.filter((c) => c.label.toLowerCase().includes(query) || c.keywords.includes(query))
+    : all;
+
+  if (cmdSelectedIndex >= filteredCommands.length) {
+    cmdSelectedIndex = 0;
+  }
+
+  if (filteredCommands.length === 0) {
+    const isEn = document.documentElement.lang === 'en';
+    cmdList.innerHTML = `<div class="cmd-empty">${isEn ? 'No matching commands.' : 'Eşleşen komut bulunamadı.'}</div>`;
+    return;
+  }
+
+  cmdList.innerHTML = filteredCommands
+    .map(
+      (cmd, idx) => `
+      <button type="button" class="cmd-item ${idx === cmdSelectedIndex ? 'selected' : ''}" data-cmd-idx="${idx}">
+        <span class="cmd-item-left">
+          <span class="cmd-item-icon">${cmd.icon}</span>
+          <span>${cmd.label}</span>
+        </span>
+        <span class="cmd-item-hint">${cmd.hint}</span>
+      </button>
+    `
+    )
+    .join('');
+
+  cmdList.querySelectorAll('.cmd-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-cmd-idx'));
+      executeCommand(idx);
+    });
+  });
+}
+
+function executeCommand(idx) {
+  const cmd = filteredCommands[idx];
+  if (!cmd) return;
+  closeCmdPalette();
+  cmd.action();
+}
+
+function openCmdPalette() {
+  if (!cmdOverlay || !cmdInput) return;
+  cmdOverlay.classList.remove('hidden');
+  cmdInput.value = '';
+  cmdSelectedIndex = 0;
+  renderCommands();
+  setTimeout(() => cmdInput.focus(), 20);
+}
+
+function closeCmdPalette() {
+  cmdOverlay?.classList.add('hidden');
+}
+
+cmdTrigger?.addEventListener('click', openCmdPalette);
+cmdClose?.addEventListener('click', closeCmdPalette);
+
+cmdOverlay?.addEventListener('click', (e) => {
+  if (e.target === cmdOverlay) closeCmdPalette();
+});
+
+cmdInput?.addEventListener('input', () => {
+  cmdSelectedIndex = 0;
+  renderCommands();
+});
+
+cmdInput?.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (filteredCommands.length > 0) {
+      cmdSelectedIndex = (cmdSelectedIndex + 1) % filteredCommands.length;
+      renderCommands();
+      cmdList.querySelector('.selected')?.scrollIntoView({ block: 'nearest' });
+    }
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (filteredCommands.length > 0) {
+      cmdSelectedIndex = (cmdSelectedIndex - 1 + filteredCommands.length) % filteredCommands.length;
+      renderCommands();
+      cmdList.querySelector('.selected')?.scrollIntoView({ block: 'nearest' });
+    }
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    executeCommand(cmdSelectedIndex);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    if (cmdOverlay?.classList.contains('hidden')) {
+      openCmdPalette();
+    } else {
+      closeCmdPalette();
+    }
+  } else if (e.key === 'Escape' && !cmdOverlay?.classList.contains('hidden')) {
+    closeCmdPalette();
+  }
 });
 
 // Profil fotoğrafı yüklenemezse yedek metin
