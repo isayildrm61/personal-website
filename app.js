@@ -174,19 +174,6 @@ document.getElementById('brand-home')?.addEventListener('click', (e) => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Mail Gönder butonu -> İletişim formunu açıp odakla
-document.getElementById('send-mail-btn')?.addEventListener('click', (e) => {
-  e.preventDefault();
-  applyFilter('contact');
-  const form = document.getElementById('contact-form');
-  if (form) {
-    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => {
-      form.querySelector('input[name="name"]')?.focus();
-    }, 350);
-  }
-});
-
 applyFilter('home');
 
 // Hakem Refleks Testi Mini Oyunu
@@ -376,6 +363,13 @@ function getCommands() {
       keywords: 'cv ozgecmis resume english ingilizce pdf download',
       icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
       action: () => window.open('isa_yildirim_cv_en.pdf', '_blank', 'noopener'),
+    },
+    {
+      label: isEn ? 'Send Email via Gmail' : 'Gmail ile Mail Gönder',
+      hint: 'Gmail',
+      keywords: 'gmail mail email gonder compose mesaj',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+      action: () => window.open('https://mail.google.com/mail/?view=cm&fs=1&to=iletisim@isayildirim.web.tr', '_blank', 'noopener'),
     },
     {
       label: isEn ? 'Copy Email Address' : 'E-posta Adresini Kopyala',
