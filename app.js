@@ -146,6 +146,11 @@ function setLang(lang) {
     el.placeholder = el.getAttribute(`data-placeholder-${lang}`);
   });
 
+  const cvBtn = document.getElementById('cv-btn');
+  if (cvBtn) {
+    cvBtn.setAttribute('href', `isa_yildirim_cv_${lang}.pdf`);
+  }
+
   resetTyping();
 }
 
