@@ -1,7 +1,7 @@
 :root {
   --bg: #09090b;
   --card: #121216;
-  --toast-bg: rgba(18, 18, 22, 0.78);
+  --toast-bg: rgba(18, 18, 22, 0.84);
   --surface: rgba(255, 255, 255, 0.04);
   --surface-hover: rgba(255, 255, 255, 0.09);
   --pill-active: #27272a;
@@ -19,13 +19,17 @@
   --violet: #8b5cf6;
   --violet-soft: rgba(139, 92, 246, 0.15);
   --violet-text: #c4b5fd;
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
   --photo-bg: #1c1c22;
 }
 
 [data-theme="light"] {
   --bg: #f4f4f5;
   --card: #ffffff;
-  --toast-bg: rgba(255, 255, 255, 0.82);
+  --toast-bg: rgba(255, 255, 255, 0.88);
   --surface: rgba(9, 9, 11, 0.04);
   --surface-hover: rgba(9, 9, 11, 0.08);
   --pill-active: #e4e4e7;
@@ -43,6 +47,10 @@
   --violet: #7c3aed;
   --violet-soft: rgba(124, 58, 237, 0.1);
   --violet-text: #6d28d9;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.1);
   --photo-bg: #e4e4e7;
 }
 
@@ -147,6 +155,38 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* Komut Paleti Tetikleyici Butonu */
+.cmd-trigger {
+  height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cmd-trigger:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.cmd-kbd {
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
 }
 
 .icon-btn {
@@ -498,6 +538,172 @@ a { color: inherit; text-decoration: none; }
   to { transform: translateX(0); }
 }
 
+/* Şu An Odaklandıklarım (/now) Kartı */
+.now-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.now-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.now-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.now-dot.violet {
+  background: var(--violet);
+}
+
+.now-footer {
+  margin-top: 16px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Hakem Refleks Testi Mini Oyunu */
+.reflex-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reflex-best-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.reflex-arena {
+  margin-top: 16px;
+  min-height: 148px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.reflex-arena:hover {
+  border-color: var(--border-hover);
+}
+
+.reflex-arena:active {
+  transform: scale(0.99);
+}
+
+.reflex-signal {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  margin-bottom: 10px;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.reflex-main {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.reflex-sub {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Refleks Oyunu Durumları */
+.reflex-arena.waiting {
+  background: var(--danger-soft);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.reflex-arena.waiting .reflex-signal {
+  background: var(--danger);
+  box-shadow: 0 0 14px var(--danger);
+}
+
+.reflex-arena.waiting .reflex-main {
+  color: var(--danger);
+}
+
+.reflex-arena.ready {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.reflex-arena.ready .reflex-signal {
+  background: var(--accent);
+  box-shadow: 0 0 18px var(--accent);
+  transform: scale(1.25);
+}
+
+.reflex-arena.ready .reflex-main {
+  color: var(--accent);
+}
+
+.reflex-arena.early {
+  background: var(--amber-soft);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.reflex-arena.early .reflex-signal {
+  background: var(--amber);
+}
+
+.reflex-arena.early .reflex-main {
+  color: var(--amber);
+}
+
+.reflex-arena.result .reflex-signal {
+  background: var(--accent);
+}
+
+.reflex-arena.result .reflex-main {
+  font-size: 1.65rem;
+  color: var(--accent);
+}
+
 /* Zaman Çizelgesi */
 .timeline {
   display: grid;
@@ -633,13 +839,16 @@ footer {
 }
 
 .bento .card:nth-child(1) { animation-delay: 0.04s; }
-.bento .card:nth-child(2) { animation-delay: 0.09s; }
-.bento .card:nth-child(3) { animation-delay: 0.14s; }
-.bento .card:nth-child(4) { animation-delay: 0.19s; }
-.bento .card:nth-child(5) { animation-delay: 0.24s; }
-.bento .card:nth-child(6) { animation-delay: 0.29s; }
-.bento .card:nth-child(7) { animation-delay: 0.34s; }
-.bento .card:nth-child(8) { animation-delay: 0.39s; }
+.bento .card:nth-child(2) { animation-delay: 0.08s; }
+.bento .card:nth-child(3) { animation-delay: 0.12s; }
+.bento .card:nth-child(4) { animation-delay: 0.16s; }
+.bento .card:nth-child(5) { animation-delay: 0.20s; }
+.bento .card:nth-child(6) { animation-delay: 0.24s; }
+.bento .card:nth-child(7) { animation-delay: 0.28s; }
+.bento .card:nth-child(8) { animation-delay: 0.32s; }
+.bento .card:nth-child(9) { animation-delay: 0.36s; }
+.bento .card:nth-child(10) { animation-delay: 0.40s; }
+.bento .card:nth-child(11) { animation-delay: 0.44s; }
 
 @media (prefers-reduced-motion: reduce) {
   .bento .card,
@@ -706,6 +915,142 @@ footer {
   color: var(--accent);
 }
 
+/* Ctrl + K Komut Paleti */
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 24px;
+  z-index: 1100;
+  animation: fadeIn 0.16s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cmd-modal {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border: 1px solid var(--border-hover);
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.cmd-search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.cmd-search-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.cmd-esc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.cmd-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.cmd-item.selected,
+.cmd-item:hover {
+  background: var(--surface-hover);
+}
+
+.cmd-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmd-item-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.cmd-item-hint {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.cmd-empty {
+  padding: 24px 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.cmd-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: right;
+}
+
 /* Cam Efektli Bildirim Kutusu (Toast) */
 .toast {
   position: fixed;
@@ -728,7 +1073,7 @@ footer {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  z-index: 1000;
+  z-index: 1200;
   transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
 }
 
@@ -802,6 +1147,16 @@ footer {
 
   .brand {
     font-size: 0.95rem;
+  }
+
+  .cmd-kbd {
+    display: none;
+  }
+
+  .cmd-trigger {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
   }
 
   .filter-nav {
