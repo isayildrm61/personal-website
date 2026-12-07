@@ -133,24 +133,31 @@ function copyEmailAddress() {
 
 document.getElementById('copy-btn')?.addEventListener('click', copyEmailAddress);
 
-// Kategori filtreleme yardımcı fonksiyonu
+// Kategori & Sekme Geçişi (Ana Sayfa / Hakkımda / Projeler / İletişim)
 const filterButtons = document.querySelectorAll('.filter-btn');
 const cards = document.querySelectorAll('.bento .card');
+const bentoGrid = document.getElementById('bento-grid');
 
-function applyFilter(filter) {
+function applyFilter(tab) {
+  if (bentoGrid) {
+    bentoGrid.setAttribute('data-view', tab);
+  }
+
   filterButtons.forEach((b) => {
-    b.classList.toggle('active', b.getAttribute('data-filter') === filter);
+    b.classList.toggle('active', b.getAttribute('data-filter') === tab);
   });
 
+  let visibleIdx = 0;
   cards.forEach((card) => {
-    const cat = card.getAttribute('data-cat');
-    const show = filter === 'all' || cat === filter;
+    const tabs = (card.getAttribute('data-tabs') || '').split(' ');
+    const show = tabs.includes(tab);
     card.classList.toggle('hidden', !show);
 
     if (show) {
       card.style.animation = 'none';
       card.offsetHeight;
-      card.style.animation = 'fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards';
+      card.style.animation = `fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) ${visibleIdx * 0.04}s backwards`;
+      visibleIdx++;
     }
   });
 }
@@ -160,6 +167,14 @@ filterButtons.forEach((btn) => {
     applyFilter(btn.getAttribute('data-filter'));
   });
 });
+
+document.getElementById('brand-home')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  applyFilter('home');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+applyFilter('home');
 
 // Hakem Refleks Testi Mini Oyunu
 const reflexArena = document.getElementById('reflex-arena');
@@ -375,33 +390,57 @@ function getCommands() {
       },
     },
     {
+      label: isEn ? 'Go to Home' : 'Ana Sayfaya Git',
+      hint: isEn ? 'Home' : 'Ana Sayfa',
+      keywords: 'ana sayfa home vitrin baslangic',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+      action: () => {
+        applyFilter('home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      label: isEn ? 'Go to About & Experience' : 'Hakkımda & Zaman Çizelgesi',
+      hint: isEn ? 'About' : 'Hakkımda',
+      keywords: 'hakkimda about egitim deneyim medipol tff now',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>',
+      action: () => {
+        applyFilter('about');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      label: isEn ? 'Go to Projects' : 'Projelere Git',
+      hint: isEn ? 'Projects' : 'Projeler',
+      keywords: 'proje projects calismalar unity web',
+      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      action: () => {
+        applyFilter('projects');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
       label: isEn ? 'Play Referee Reflex Test' : 'Hakem Refleks Testini Oyna',
       hint: isEn ? 'Mini-Game' : 'Mini Oyun',
       keywords: 'oyun game refleks reflex hakem referee test',
       icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
       action: () => {
-        applyFilter('all');
-        document.getElementById('reflex-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        applyFilter('projects');
+        setTimeout(() => {
+          document.getElementById('reflex-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50);
       },
     },
     {
-      label: isEn ? 'Jump to Projects' : 'Projelere Git',
-      hint: '#projeler',
-      keywords: 'proje projects calismalar unity web',
-      icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
-      action: () => {
-        applyFilter('all');
-        document.getElementById('projeler')?.scrollIntoView({ behavior: 'smooth' });
-      },
-    },
-    {
-      label: isEn ? 'Jump to Contact Form' : 'İletişim Formuna Git',
-      hint: '#contact-form',
+      label: isEn ? 'Go to Contact Form' : 'İletişim Formuna Git',
+      hint: isEn ? 'Contact' : 'İletişim',
       keywords: 'iletisim mesaj form contact send',
       icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
       action: () => {
-        applyFilter('all');
-        document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        applyFilter('contact');
+        setTimeout(() => {
+          document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50);
       },
     },
     {
