@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=11">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,6 +58,11 @@
       </nav>
 
       <div class="topbar-controls">
+        <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Hızlı komut menüsü" title="Komut Paleti (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Temayı değiştir">
           <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg id="icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -247,7 +252,50 @@
         </div>
       </section>
 
-      <!-- 8. İletişim & Sosyal Medya -->
+      <!-- 8. Şu An Odaklandıklarım (/now) -->
+      <section class="card now-card" data-cat="about">
+        <div>
+          <div class="label" data-tr="ŞU AN / NOW" data-en="CURRENTLY / NOW">ŞU AN / NOW</div>
+          <h2 data-tr="Odak Noktam" data-en="Current Focus">Odak Noktam</h2>
+          <ul class="now-list">
+            <li>
+              <span class="now-dot"></span>
+              <span data-tr="YBS 2. Sınıf — Veri &amp; Yazılım Dersleri" data-en="MIS Sophomore — Data &amp; Software">YBS 2. Sınıf — Veri &amp; Yazılım Dersleri</span>
+            </li>
+            <li>
+              <span class="now-dot violet"></span>
+              <span data-tr="Unity &amp; C# Oyun Mekanikleri" data-en="Unity &amp; C# Game Mechanics">Unity &amp; C# Oyun Mekanikleri</span>
+            </li>
+            <li>
+              <span class="now-dot"></span>
+              <span data-tr="TFF Resmi Müsabaka Yönetimi" data-en="TFF Official Match Officiating">TFF Resmi Müsabaka Yönetimi</span>
+            </li>
+          </ul>
+        </div>
+        <div class="now-footer" data-tr="Aralık 2026 itibarıyla güncel" data-en="Updated Dec 2026">Aralık 2026 itibarıyla güncel</div>
+      </section>
+
+      <!-- 9. Hakem Refleks Testi Mini Oyunu -->
+      <section class="card span-2 reflex-card" id="reflex-card" data-cat="projects">
+        <div class="reflex-top">
+          <div>
+            <div class="label" data-tr="İNTERAKTİF MİNİ OYUN" data-en="INTERACTIVE MINI-GAME">İNTERAKTİF MİNİ OYUN</div>
+            <h2 data-tr="Hakem Refleks Testi" data-en="Referee Reflex Test">Hakem Refleks Testi</h2>
+          </div>
+          <div class="reflex-best-pill" id="reflex-best">En İyi: -- ms</div>
+        </div>
+        <p class="desc" data-tr="Sahada ofsayt bayrağı veya düdük kararı milisaniyeler sürer. Kırmızı ışık yeşile döndüğü an tıkla!" data-en="On the pitch, an offside flag or whistle call takes milliseconds. Click the instant red turns green!">
+          Sahada ofsayt bayrağı veya düdük kararı milisaniyeler sürer. Kırmızı ışık yeşile döndüğü an tıkla!
+        </p>
+
+        <div id="reflex-arena" class="reflex-arena" role="button" tabindex="0" aria-label="Refleks testi alanı">
+          <div class="reflex-signal" id="reflex-signal"></div>
+          <div class="reflex-main" id="reflex-main">Testi Başlat</div>
+          <div class="reflex-sub" id="reflex-sub">Başlamak için dokun veya tıkla</div>
+        </div>
+      </section>
+
+      <!-- 10. İletişim & Sosyal Medya -->
       <section class="card span-3 contact-card" data-cat="contact">
         <div>
           <div class="label" data-tr="İLETİŞİM" data-en="CONNECT">İLETİŞİM</div>
@@ -274,7 +322,7 @@
         </div>
       </section>
 
-      <!-- 9. İletişim Formu -->
+      <!-- 11. İletişim Formu -->
       <section class="card span-3" data-cat="contact">
         <div>
           <div class="label" data-tr="MESAJ GÖNDER" data-en="SEND A MESSAGE">MESAJ GÖNDER</div>
@@ -301,6 +349,21 @@
     </footer>
   </div>
 
+  <!-- Ctrl + K Komut Paleti -->
+  <div id="cmd-overlay" class="cmd-overlay hidden" role="dialog" aria-modal="true" aria-label="Hızlı komut paleti">
+    <div class="cmd-modal">
+      <div class="cmd-search-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmd-input" autocomplete="off" spellcheck="false" placeholder="Komut ara veya seç..." data-placeholder-tr="Komut ara veya seç..." data-placeholder-en="Search or select a command..." />
+        <button type="button" id="cmd-close" class="cmd-esc">ESC</button>
+      </div>
+      <div id="cmd-list" class="cmd-list"></div>
+      <div class="cmd-footer">
+        <span data-tr="↑↓ Gezin • Enter Seç • ESC Kapat" data-en="↑↓ Navigate • Enter Select • ESC Close">↑↓ Gezin • Enter Seç • ESC Kapat</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Cam Efektli Bildirim (Toast) -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -314,6 +377,6 @@
       <path d="M18 15l-6-6-6 6"/>
     </svg>
   </button>
-  <script src="app.js?v=10" defer></script>
+  <script src="app.js?v=11" defer></script>
 </body>
 </html>
